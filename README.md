@@ -2,7 +2,7 @@
 
 Compare staffing, census, quality measures, inspections and ownership across the facilities you authorize in PBJConnect. Review reporting gaps and saved staffing-star scenarios. PBJConnect retrieves and calculates the evidence; Claude explains it. Ask about an entire organization and its available history without choosing one facility or quarter first.
 
-Version **0.3.0** provides eight workflows for the hosted server's **14 read-only tools**. It adds quality and inspection analysis, public ownership, source coverage and report history, daily staffing/job mix, and reporting-action summaries. The MCP connector is already published in Claude's directory. The separate plugin bundle was submitted previously; updated bundles remain subject to Anthropic's validation and review.
+Version **0.4.0** provides ten workflows for the hosted server's **16 tools** (aggregate reads plus connection management). It adds quality and inspection analysis, public ownership, source coverage and report history, daily staffing/job mix, and reporting-action summaries. The MCP connector is already published in Claude's directory. The separate plugin bundle was submitted previously; updated bundles remain subject to Anthropic's validation and review.
 
 ## Connect in Claude
 
@@ -27,6 +27,9 @@ Repository: https://github.com/plocascio/pbjconnect-claude
 
 ## Workflows
 
+- **Scheduler analysis:** saved plans, weekend/night coverage, position shortages, availability conflicts and weekly limits across facilities.
+- **Workspace operations:** original SQL/file imports, roster and mapping counts, vendor draft/posting states, source coverage and permission-appropriate administration summaries.
+
 - **Setup:** check access, selected organizations and connection management.
 - **Portfolio analysis:** compare facilities and trends over requested dates or all available history; inspect daily staffing and PBJ job/pay-type mixes when supporting hour records exist.
 - **Quality and inspections:** examine published measures, benchmarks, quality/inspection stars, deficiencies, penalties and QRP/VBP results.
@@ -43,6 +46,8 @@ Try: "Compare staffing trends across my facilities over all available history," 
 | Tool | Purpose and returned evidence |
 | --- | --- |
 | `connect_account` | Returns the existing authorization's PBJConnect management link. In the remote Claude connector it does not create a grant or expand access. |
+| `scheduler_analysis` | Reads saved future/historical plan aggregates, census assumptions, weekday/night coverage, gaps, position mix and weekly-hour summaries. Optional paginated daily aggregates; no worker details. |
+| `workspace_summary` | Reads import metadata, current roster/mapping coverage, vendor allocations by state, source publication coverage, connection health and permitted team-role counts. Never credentials, settings or files. |
 | `connection_status` | Checks the current authorization and lists explicitly shared organizations and current roles. |
 | `list_facilities` | Lists authorized IDs, names, states, CCNs and licensed beds; supports name/CCN search and facility pagination. |
 | `analyze_portfolio` | Compares aggregate staffing, census, HPRD, published stars and turnover over available history or supplied dates. |
@@ -88,3 +93,7 @@ If access expires, reconnect through the host. Input and scope errors include th
 - Manage Claude access: https://pbjconnect.com/plugin/claude
 
 The package remains proprietary under the included LICENSE and PBJConnect terms. Public access to this repository does not open-source the backend or include customer data. Directory publication and listing placement are decided by Anthropic.
+
+## Scheduler and processing evidence
+
+The two new tools use the existing OAuth organization grants. They make no changes or outbound staff contacts. Scheduled/confirmed hours are not worked payroll. Unposted vendor allocations and original source rows overlap posted hours and must not be added together. Current roster/mapping/connection metadata does not establish historical settings. Unsaved browser drafts are unavailable. Saved-plan pagination differs from facility pagination; follow the returned continuation fields.
