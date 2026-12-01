@@ -3,7 +3,7 @@
   "owner": {
     "name": "PBJConnect"
   },
-  "description": "PBJConnect staffing, census, quality, inspections, ownership and reporting workflows for Claude.",
+  "description": "PBJConnect staffing, saved schedules, census, quality, inspections, ownership and processing workflows for Claude.",
   "plugins": [
     {
       "name": "pbjconnect",
