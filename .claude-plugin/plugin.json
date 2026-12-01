@@ -1,8 +1,8 @@
 {
   "name": "pbjconnect",
   "displayName": "PBJConnect",
-  "version": "0.3.0",
-  "description": "Analyze staffing, census, quality measures, inspections and ownership across your PBJConnect facilities; review reporting gaps and saved staffing forecasts.",
+  "version": "0.4.0",
+  "description": "Analyze staffing, saved schedules, census, quality, inspections, ownership and PBJ workspace coverage across authorized facilities.",
   "author": {
     "name": "PBJConnect",
     "url": "https://pbjconnect.com"
@@ -22,7 +22,9 @@
     "pbj",
     "quality-measures",
     "inspections",
-    "ownership"
+    "ownership",
+    "scheduler",
+    "coverage"
   ],
   "metadata": {
     "releaseStatus": "directory-candidate",
